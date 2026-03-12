@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<style>
+    #whole {
+        background-color:azure;
+        
+        height: 400px;
+        width: 800px;
+        margin-left: 25%;
+        margin-top: 3%;
+        padding: 70px;
+        font-weight: bold;
+        box-shadow: 10px 10px 20px rgb(62, 62, 62);
+        border:5px rgb(196, 121, 236) dashed;
+        
+    }
+
+    #head {
+        /* position:absolute;
+        left:10%; */
+        border:5px rgb(196, 121, 236) dashed;
+        text-align: center;
+        font-size: 50px;
+        background-color: azure;
+      
+    }
+
+    #nxt,
+    #sub {
+
+        padding: 10px 20px 10px 20px;
+        font-size: 20px;
+        position: absolute;
+        top: 680px;
+        left: 65%;
+     
+    }
+
+    #prev {
+        padding: 10px 20px 10px 20px;
+        font-size: 20px;
+        position: absolute;
+        top: 680px;
+        left: 600px;
+     
+    }
+    #timer{
+        position: absolute;
+        left:96%;
+        top:11%;
+        height: 50px;
+        width: 50px;
+        font-size: 50px;
+        /* border:1px solid black; */
+        /* background-color: black; */
+        color:black
+        }
+    #head2{
+        background-color: azure;
+        display: inline-block;
+        margin-left: 45%;
+        
+    }
+    #clk{
+        position: absolute;
+        left: 95%;
+        top:12%
+    }
+</style>
+
+<body style="background-image: url('bg1.jpg')">
+    <h1 id="head"></h1><img src="clock.png" id="clk" height="95" width="95"/><h1 id="timer"></h1>
+    <h1 id="head2">Questions</h1>
+    <div id="whole">
+        <div>
+            
+            <h2 id="ques1">00</h2><br />
+            <input type="radio" name="r1" for="opt1" id="radio1"/><label id="opt1" name="option"></label><br /><br /><br />
+            <input type="radio" name="r1" for="opt2" id="radio2"/><label id="opt2" name="option"></label><br /><br /><br />
+            <input type="radio" name="r1" for="opt3" id="radio3" /><label id="opt3" name="option"></label><br /><br /><br />
+            <input type="radio" name="r1" for="opt4" id="radio4" /><label id="opt4" name="option"></label><br /><br /><br />
+            <label id="err"></label>
+
+
+            <button onclick="previous()" id="prev">Previous</button>
+            <button onclick="next()" id="nxt">Next</button>
+            <button id="sub" style="display: none;" onclick="score()">Submit</button>
+
+
+        </div>
+
+
+    </div>
+
+    <script >
+        var questions = [
+
+            {
+                "question1": "1.WHAT IS JS?",
+                "option1": "SCRIPTING LANGUAGE",
+                "option2": "MARKUP LANGUAGE ",
+                "option3": "STYLING LANGUAGE",
+                "option4": "JAVASCRIPT LANGUAGE",
+                "correctAnswer":"radio1",
+                "selectedAnswer": null
+            },
+            {
+                "question1": "2.WHICH FUNCTION IS USED FOR DISPLAYING OUTPUT?",
+                "option1": "CONFIRM()",
+                "option2": "PROMPT() ",
+                "option3": "CONSOLE.LOG()",
+                "option4": "WRITE()",
+                "correctAnswer":"radio3",
+                "selectedAnswer": null
+            },
+            {
+                "question1": "3.WHICH FUNCTION IS USED TO GET INPUT FROM USER?",
+                "option1": "CONFIRM()",
+                "option2": "PROMPT() ",
+                "option3": "CONSOLE.LOG()",
+                "option4": "WRITE()",
+                "correctAnswer":"radio2",
+                "selectedAnswer": null
+            },
+            {
+                "question1": "4.WHICH FUNCTION IS USED FOR ADDING ONE ELEMENT AT END OF THE ARRAY?",
+                "option1": "POP()",
+                "option2": "SHIFT() ",
+                "option3": "CONCAT()",
+                "option4": "PUSH()",
+                "correctAnswer":"radio4",
+                "selectedAnswer": null
+            },
+            {
+                "question1": "5.WHICH FUNCTION IS USED FOR ADDING ONE ELEMENT AT BEGINNING OF THE ARRAY?",
+                "option1": "POP()",
+                "option2": "SHIFT() ",
+                "option3": "UNSHIFT()",
+                "option4": "PUSH()",
+                "correctAnswer":"radio3",
+                "selectedAnswer": null
+            }
+        ]
+        count = 0
+        var myscore=0
+        var myName=localStorage.getItem("username")
+        document.getElementById('head').textContent=`"Hello ${myName}! Stay focused and do your best. Your test begins now."`
+        showTime=document.getElementById('timer')
+        time=0
+        var countdown=setInterval(function(){
+            
+            showTime.innerText=time;
+           
+            if(time==50){
+                clearInterval(countdown)
+                alert("Time is over !!Click Submit ")
+                score()
+            }
+             time++
+
+        },1000)
+        content(count)
+
+        function content(count) {
+
+            document.getElementById('ques1').innerText = questions[count].question1
+            document.getElementById('opt1').innerText = questions[count].option1
+            document.getElementById('opt2').innerText = questions[count].option2
+            document.getElementById('opt3').innerText = questions[count].option3
+            document.getElementById('opt4').innerText = questions[count].option4
+            if (count == 4) {
+                document.getElementById('nxt').style = "display:none";
+                document.getElementById('sub').style = "display:block"
+            }else{
+                document.getElementById('nxt').style = "display:block";
+                document.getElementById('sub').style = "display:none" 
+            }
+
+
+        }
+        function store() {
+
+            if (document.getElementById('radio1').checked != true &&
+                document.getElementById('radio2').checked != true &&
+                document.getElementById('radio3').checked != true &&
+                document.getElementById('radio4').checked != true) {
+                var Err = document.getElementById('err')
+                Err.textContent = "please select any option"
+                Err.style = "color:red"
+            } else {
+                var radios = document.getElementsByName('r1')
+
+                for (var i = 0; i < radios.length; i++) {
+                    if (radios[i].checked) {
+                        questions[count].selectedAnswer = radios[i]
+                    
+                        break;
+                    }
+
+                }
+                document.getElementById('err').textContent = ""
+                var myAnsr=questions[count].selectedAnswer.id
+                if(myAnsr==questions[count].correctAnswer){
+                    myscore++
+            
+                }
+            }
+        }
+        function clear() {
+            var radios = document.getElementsByName('r1')
+            for (i = 0; i < radios.length; i++) {
+                if (radios[i].checked) {
+                    radios[i].checked = false;
+                    break;
+                }
+
+            }
+            document.getElementById('err').textContent = ""
+
+        }
+        function next() {
+            store()
+          if(document.getElementById('err').textContent==""){
+                count++;
+                content(count)
+                clear()
+
+                if (questions[count].selectedAnswer !== null) {
+                    questions[count].selectedAnswer.checked = true;
+                }
+            }
+        }
+        
+        function previous() {
+            store()
+            count--;
+            content(count)
+            clear()
+
+            if (questions[count].selectedAnswer !== null) {
+                questions[count].selectedAnswer.checked = true;
+            }
+        }
+        function score() {
+            store()
+            window.location.href = "Result.html";
+            localStorage.setItem("your_score",myscore)
+        }
+    </script>
+
+</body>
+
+</html>

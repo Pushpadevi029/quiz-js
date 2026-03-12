@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+       
+        #whole{
+            border:5px dashed black;
+            position:absolute;
+            top:30%;
+            left:26%;
+            font:20px bold;
+            font-family:'Trebuchet MS' ;
+            text-align: center;
+            height: 400px;
+            width:900px;
+            background-color: azure;
+        }
+        /* #bg{
+            background-image: url('https://img.freepik.com/fotos-premium/3d-misterio-caixa-de-encomenda-aberta-com-sinais-de-pergunta-de-cor-em-fundo-roxo-render-pergunte-bandeira-ideia-de-presente-surpresa-presente-pacote-de-cartao-entrega-com-bonus-ou-modelo-de-cartaz-premio_645257-2730.jpg?semt=ais_hybrid&w=740&q=80;');background-repeat: no-repeat;background-position:cover;   
+        }
+        */
+    </style>
+</head>
+<body style="background-image: url('mark.jpg');">
+    <div id="whole">
+    <h1 id="result"></h1><br/>
+    <h1 id="msg"></h1>
+    </div>
+    <script>
+       var yourScore= localStorage.getItem("your_score")
+       document.getElementById('result').textContent="Your Score is:"+yourScore
+        switch(yourScore){
+            case '1':
+                document.getElementById('msg').textContent="Every big journey starts with a small step – keep going!👣"
+                break;
+            case '2':
+                document.getElementById('msg').textContent="You're improving – stay focused and keep trying!🚲"
+                break;
+            case '3':
+                document.getElementById('msg').textContent="Good effort – you're halfway there!🧗"
+                break;
+            case '4':
+                document.getElementById('msg').textContent="Well done – just a little more to reach the top!🚀"
+                break;
+            case '5':
+                document.getElementById('msg').textContent="Great job – keep up the excellent work!🏆✨" 
+                break;
+            default:
+                 document.getElementById('msg').textContent="Don't worry — failure is just a step toward success, not the end!🌱"
+                 break;
+        }
+                  
+
+
+
+        
+    
+    </script>
+</body>
+</html>

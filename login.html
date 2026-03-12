@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login</title>
+    <style>
+        .whole {
+            background-color: azure;
+            padding: 50px 50px 50px 30px;
+            position: absolute;
+            left: 38%;
+            top: 15%;
+            border: 5px solid rgb(190, 136, 244);
+            border-radius: 10px;
+            box-shadow: 10px 10px 20px rgb(23, 22, 22);
+            font: 20px bold;
+            width:380px;
+            height:450px
+        }
+
+        .row {
+            display: table-row;
+        }
+
+        .col {
+            display: table-cell;
+            padding: 10px;
+        }
+        #subbut {
+            margin-left: 1in;
+            padding: 15px 35px 15px 35px;
+            font:20px bold ;
+            font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+            position:absolute;
+            top:85%;
+            left:15%;
+            background-color: rgb(205, 173, 238);;
+        }
+        #bg{
+            background-image: url('bg.jpg')
+        }
+        #first{
+            text-align: center;
+            font-size: 50px;
+            filter: drop-shadow(9px 9px 8px rgba(189, 14, 14, 0.5));
+           
+        }
+    </style>
+</head>
+<body id="bg">
+    <script>
+        function validate() {
+            if (document.getElementById('name').value=="" || document.getElementById('username') .value==""|| document.getElementById('pass').value == "") {
+                
+                 var Myerr=document.getElementsByClassName('err')
+                 console.log(Myerr)
+                 for(i=0;i<Myerr.length;i++){
+                    Myerr[i].textContent="Required Field";
+                    Myerr[i].style="color:red";
+                    
+                 }
+            }else if(document.getElementById('username').value!="devi"||document.getElementById('pass').value!=1234){
+                var passErr=document.getElementById('passErr')
+                passErr.textContent="Invalid username or password"
+                passErr.style="color:red"
+
+            }
+            else{
+               
+                window.location.href="Question.html";
+                var name=document.getElementById('name').value
+                localStorage.setItem("username",name)
+    
+            }
+
+        }
+        function hideErr(i){
+            var Myerr=document.getElementsByClassName('err')
+            var passErr=document.getElementById('passErr')
+                
+                    Myerr[i].textContent="";
+                    passErr.textContent=""
+
+            
+                    
+                 
+        }
+    </script>
+    <h1 id="first">Online quiz</h1>
+    <div class="whole">
+        <h1 style="text-align: center;">Login Form</h1>
+        <div class="row">
+            <div class="col">
+                <h3>Name</h3>
+            </div>
+            <div class="col">
+                <input type="text" id="name" oninput="hideErr(0)"/><br/>
+                <span class="err"></span><br />
+            </div><br /><br />
+        </div>
+        <div class="row">
+            <div class="col">
+                <h3>UserName</h3>
+            </div>
+            <div class="col">
+                <input type="text" id="username" oninput="hideErr(1)" /><br />
+                <span class="err"></span>
+            </div><br /><br />
+        </div>
+        <div class="row">
+            <div class="col">
+                <h3>Password</h3>
+            </div>
+            <div class="col">
+                <input type="text" id="pass" oninput="hideErr(2)"/><br />
+                <span class="err"></span><br/>
+                <span id="passErr"></span>
+
+            </div><br /><br />
+        </div>
+        <button id="subbut" onclick="validate()">submit</button>
+
+
+
+
+    </div>
+
+</body>
+
+</html>
